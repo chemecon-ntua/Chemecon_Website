@@ -20,6 +20,7 @@ The agent updates this at the end of each session (and includes it in its last c
 | 09 | Pre-launch review | todo | | |
 | 10 | Claude project context | done | e5721bb..b508571 | Files in docs/claude-project/ checked against the code; one fix (the actions page always has a title strip). End-of-session update rule in CLAUDE.md. Open: fill in the maintainer's contact in 00-how-to-answer.md; the "as of" line in 02 has no commit hash yet (the first update will add it). |
 | — | Cloudflare Pages preparation | done | 3e36748..667ce7f | build.sh, Hugo caches, _headers, _redirects, Publish and nightly workflows, Publish button. GitHub Pages output unchanged. Not yet run on GitHub or Cloudflare. Open: the maintainer creates the Cloudflare project, the `preview` branch and the CF_DEPLOY_HOOK secret; GitHub Pages is removed in a later prompt. |
+| — | Cloudflare replaces GitHub Pages | done | 4c58131..3a684c2 | deploy.yml removed; CLAUDE.md, MAINTAINING.md, EDITOR_NOTES.md and the Claude project notes describe Save → preview → Publish on Cloudflare (project `chemecon-website`). Open: unpublish the old GitHub Pages site in the repo settings; confirm the deploy hook builds `main`. |
 
 ## Fix-up prompt (reuse any time)
 > Read CLAUDE.md and prompts/PROGRESS.md. In the last session you made commits X..Y.
