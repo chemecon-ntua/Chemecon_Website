@@ -83,6 +83,10 @@ way a careful developer does by hand: often, small, plainly named.
 - **Body:** usually none. Add one or two plain sentences only when the *why*
   isn't obvious from the diff. No bullet lists of files, no "This commit…".
 - Each commit builds on its own.
+- **Branches:** work on `preview` (`git switch preview`, then `git pull`). Never commit to `main`:
+  it is the live site, and only the Publish button changes it.
+- **Big or unfinished code changes go on their own branch**, made from `preview` and merged back
+  when finished. Any editor can press Publish at any moment, and it puts everything in `preview` live.
 - Never commit `public/`, `resources/_gen/`, `.hugo_build.lock`, `node_modules/`, secrets.
 - **Never push.** Never rewrite history. The maintainer reviews and pushes.
 - End each session by listing the commits you made (hash + subject) and
