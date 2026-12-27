@@ -28,3 +28,12 @@ buildFuture = true
 # the Markdown, so Hugo must output it. Pages CMS strips scripts, iframes and inline styles first.
 [markup.goldmark.renderer]
   unsafe = true
+
+# Cloudflare keeps only the cache folder between builds (see build.sh), so processed images are
+# stored there. ":project" keeps --gc away from other Hugo sites' images on the same computer.
+[caches.images]
+  dir = ":cacheDir/:project"
+
+# Remote data is fetched again after 10 minutes. The default (-1) would keep it forever.
+[caches.getresource]
+  maxAge = "10m"
