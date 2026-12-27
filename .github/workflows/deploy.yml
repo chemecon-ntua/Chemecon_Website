@@ -9,6 +9,10 @@ on:
   schedule:
     # 03:00 UTC = 05:00 or 06:00 in Athens.
     - cron: "0 3 * * *"
+  # The Publish workflow pushes to main with GitHub's own token, and such pushes don't trigger "push".
+  workflow_run:
+    workflows: [Publish]
+    types: [completed]
   workflow_dispatch:
 
 env:
@@ -30,11 +34,14 @@ defaults:
 
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7
         with:
+          # Always the live branch: nightly runs would otherwise build the repo's default branch.
+          ref: main
           fetch-depth: 0
       - name: Setup Pages
         id: pages
