@@ -128,50 +128,60 @@ Adding a team or supporter **group**: add it to `data/team.yml` / `data/supporte
 `anchor` for supporters) and to the select list in `.pages.yml` (collection field, and for
 supporters also the `sponsors` block's `groups` options).
 
-## Deploy pipeline
+## Build and deploy (Cloudflare Pages)
 
-`.github/workflows/deploy.yml`, adapted from Hugo's GitHub Pages guide.
-- Triggers: push to `main` (every CMS Save), `schedule` daily at 03:00 UTC, `workflow_dispatch`
-  (Actions tab → "Build and deploy" → Run workflow).
-- Jobs: `build` (checkout with full history, configure-pages, download Hugo `HUGO_VERSION` from
-  GitHub releases, `hugo build --gc --minify --baseURL <configure-pages base_url>/`, upload
-  `./public`) → `deploy` (deploy-pages, environment `github-pages`).
-- Repo setting needed: Settings → Pages → Source = GitHub Actions.
-- `concurrency: { group: pages, cancel-in-progress: false }`: runs queue one after another; a new
-  push waits for the running deploy instead of cancelling it.
-- **Why the nightly build:** "upcoming" is decided at build time (`now` in `upcoming-items.html`,
-  `action-list.html`). Without a rebuild, a finished event stays "upcoming" until the next Save.
-  GitHub disables scheduled workflows after 60 days without commits; re-enable in the Actions tab.
-- A failed build leaves the previous site online.
+Cloudflare project: `chemecon-website` (dash.cloudflare.com → Workers & Pages). It watches the GitHub
+repo and builds on every push:
 
-### Cloudflare Pages (being set up, will replace GitHub Pages)
+| Branch | Cloudflare environment | Address | Changes when |
+|---|---|---|---|
+| `main` | Production | https://chemecon-website.pages.dev | someone presses Publish, and every night |
+| `preview` | Preview | https://preview.chemecon-website.pages.dev | an editor saves or the maintainer pushes |
 
-- Branches: everyone works on `preview`, built at `preview.<project>.pages.dev`. `main` is the live
-  site and changes only through the Publish button.
-- **Build:** Cloudflare runs `bash build.sh` and serves `public/`. Variables: `SITE_URL` (a different
-  value for Production and Preview) and `HUGO_VERSION` (same as in `deploy.yml`).
+- **Build:** Cloudflare runs `bash build.sh` and serves `public/`. The script stops if `SITE_URL` is
+  empty, then runs Hugo with that address. A Save shows on the preview site after a minute or two.
+- **Other branches** get a preview address too, unless this is limited in the branch settings.
+- **Every preview address is public.** `static/_headers` only keeps `*.pages.dev` out of search
+  engines (`noindex`); anyone with the link can open it.
 - **Cache:** only `.cache/` survives between builds. `hugo.toml` puts processed images there and
-  limits remote data to 10 minutes. Turn on Settings → Build → Build cache.
-- **Publish:** button in `.pages.yml` (`actions`) → `publish.yml`: merges `preview` into `main`,
-  never force-pushes, and stops without changes on a conflict. To solve one: on `preview`,
-  `git merge origin/main`, fix, commit, push, then Publish again.
-- `deploy.yml` also runs after Publish, because pushes made by a workflow don't trigger others.
-- **Nightly:** `nightly.yml` calls the deploy hook in the secret `CF_DEPLOY_HOOK`. Scheduled workflows
-  run from the repo's default branch.
-- `static/_headers`: `noindex` on `*.pages.dev` only.
+  limits remote data to 10 minutes. It needs Settings → Build → Build cache turned on.
+- **Limits (free plan):** 500 builds a month, one at a time. Every Save is a build, which is why
+  editors are asked to save once when done.
 - `static/_redirects`: real 301s for the old WordPress paths, copied from the `aliases`. It always
   wins over the alias, so if an action's file is renamed, change its line there too.
+- **A build fails:** that site stays on its previous version. The log is in Cloudflare → the project →
+  Deployments. Fix it on `preview` before anyone publishes, or the live build fails too.
 
-### When Pages deploys hang
+### Settings in Cloudflare
 
-(The repo has no record of the incident; write what actually happened here.) What to check:
-- Actions tab: runs stuck "Queued" or a `deploy` job waiting. Because of the `pages` concurrency
-  group, one stuck run blocks every later one. Cancel the stuck run(s), then run the latest again
-  (Re-run, or Run workflow on `main`). The newest commit's build is the only one that matters.
-- Settings → Environments → `github-pages`: a pending deployment or protection rule waiting.
-- githubstatus.com: Pages / Actions incidents. If GitHub is degraded, wait; don't push repeatedly
-  (each push adds another queued run).
-- A run that rebuilt nothing new can be cancelled safely: every build is from scratch.
+Settings → Variables and Secrets. Production and Preview are filled in separately, so set both
+variables in **both** environments:
+
+| Variable | Production | Preview |
+|---|---|---|
+| `SITE_URL` | `https://chemecon-website.pages.dev/` (later `https://chemecon.org/`) | `https://preview.chemecon-website.pages.dev/` |
+| `HUGO_VERSION` | `0.171.0` | `0.171.0` |
+
+- `SITE_URL` ends up in canonical links, Open Graph, the sitemap and robots.txt. If it's missing, the
+  build fails.
+- Without `HUGO_VERSION` Cloudflare uses its own, older Hugo.
+- A changed variable applies from the next build. To rebuild the live site now, run the nightly
+  workflow by hand (below).
+
+### Nightly rebuild and the deploy hook
+
+- "Upcoming" is decided at build time (`now` in `upcoming-items.html`, `action-list.html`). Without a
+  rebuild, a finished event would stay "upcoming" on the live site until the next Publish.
+- `nightly.yml` calls a Cloudflare **deploy hook** at 03:00 UTC: a secret address that starts a build.
+  By hand: GitHub → Actions → "Nightly Cloudflare build" → Run workflow.
+- The hook is made in Cloudflare → the project → Settings → Build → Add deploy hook, with `main` as the
+  branch to build. Its address is stored in GitHub → Settings → Secrets and variables → Actions, as
+  `CF_DEPLOY_HOOK`.
+- Anyone with the address can start builds, so never put it in the repo (it's public). If it leaks,
+  delete the hook, make a new one and update the secret.
+- If the secret is missing, the workflow still succeeds and only leaves a notice.
+- Scheduled workflows run from the repo's default branch (`preview`). GitHub disables them after 60
+  days without commits; re-enable in the Actions tab.
 
 ## Moving hosts (org's own server, or chemecon.org)
 
