@@ -139,6 +139,24 @@ supporters also the `sponsors` block's `groups` options).
   GitHub disables scheduled workflows after 60 days without commits; re-enable in the Actions tab.
 - A failed build leaves the previous site online.
 
+### Cloudflare Pages (being set up, will replace GitHub Pages)
+
+- Branches: everyone works on `preview`, built at `preview.<project>.pages.dev`. `main` is the live
+  site and changes only through the Publish button.
+- **Build:** Cloudflare runs `bash build.sh` and serves `public/`. Variables: `SITE_URL` (a different
+  value for Production and Preview) and `HUGO_VERSION` (same as in `deploy.yml`).
+- **Cache:** only `.cache/` survives between builds. `hugo.toml` puts processed images there and
+  limits remote data to 10 minutes. Turn on Settings → Build → Build cache.
+- **Publish:** button in `.pages.yml` (`actions`) → `publish.yml`: merges `preview` into `main`,
+  never force-pushes, and stops without changes on a conflict. To solve one: on `preview`,
+  `git merge origin/main`, fix, commit, push, then Publish again.
+- `deploy.yml` also runs after Publish, because pushes made by a workflow don't trigger others.
+- **Nightly:** `nightly.yml` calls the deploy hook in the secret `CF_DEPLOY_HOOK`. Scheduled workflows
+  run from the repo's default branch.
+- `static/_headers`: `noindex` on `*.pages.dev` only.
+- `static/_redirects`: real 301s for the old WordPress paths, copied from the `aliases`. It always
+  wins over the alias, so if an action's file is renamed, change its line there too.
+
 ### When Pages deploys hang
 
 (The repo has no record of the incident; write what actually happened here.) What to check:
@@ -178,7 +196,8 @@ supporters also the `sponsors` block's `groups` options).
   (`-D`) → change `HUGO_VERSION` in the same commit as any template fixes.
 - The standard (non-extended) build is enough: CSS is plain (css.Build), WebP encoding is built in.
   CLAUDE.md still says "Hugo (extended)".
-- Image processing is cached in `resources/_gen/` (ignored); delete it if images look stale.
+- Processed images are cached in Hugo's cache folder (`hugo config | grep cachedir`), or in `.cache/`
+  when built with `build.sh`; delete it if images look stale.
 
 ## Working with the agent (Claude Code)
 
