@@ -19,6 +19,7 @@ The agent updates this at the end of each session (and includes it in its last c
 | — | Homepage goals, FAQ, supporters texts | done | f55a368..0ac7ff7 | Taste skill leads design work (CLAUDE.md). Supporters buttons reworded, homepage goals intro shortened. A "Reaction" look for the homepage goals was tried and removed: the maintainer prefers the icons. FAQ and homepage goals now use the old site's texts word for word; titles are optional in Values / icons. Open: outdated details in the FAQ (52 volunteers, social networks, «Μέλη» tab); nested lists in rich text are not indented; partner form URL, still empty, so its button stays hidden; the homepage still uses placeholder photos. |
 | 09 | Pre-launch review | todo | | |
 | 10 | Claude project context | done | e5721bb..b508571 | Files in docs/claude-project/ checked against the code; one fix (the actions page always has a title strip). End-of-session update rule in CLAUDE.md. Open: fill in the maintainer's contact in 00-how-to-answer.md; the "as of" line in 02 has no commit hash yet (the first update will add it). |
+| — | Cloudflare Pages preparation | done | 3e36748..667ce7f | build.sh, Hugo caches, _headers, _redirects, Publish and nightly workflows, Publish button. GitHub Pages output unchanged. Not yet run on GitHub or Cloudflare. Open: the maintainer creates the Cloudflare project, the `preview` branch and the CF_DEPLOY_HOOK secret; GitHub Pages is removed in a later prompt. |
 
 ## Fix-up prompt (reuse any time)
 > Read CLAUDE.md and prompts/PROGRESS.md. In the last session you made commits X..Y.
