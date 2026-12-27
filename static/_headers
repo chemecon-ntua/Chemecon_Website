@@ -1,0 +1,6 @@
+# Read by Cloudflare Pages only. Keeps the *.pages.dev addresses (live copy and previews) out of
+# search engines. The rules name the host, so they never apply to chemecon.org.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
