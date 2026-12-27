@@ -183,6 +183,47 @@ variables in **both** environments:
 - Scheduled workflows run from the repo's default branch (`preview`). GitHub disables them after 60
   days without commits; re-enable in the Actions tab.
 
+## Publish
+
+The Publish button in Pages CMS (`actions` in `.pages.yml`) runs `publish.yml`, which merges `preview`
+into `main`. Cloudflare then builds the live site. It can also be run from GitHub → Actions →
+"Publish" → Run workflow.
+- It publishes **everything** on `preview`: every editor's saves and any code pushed there.
+- It never force-pushes. If there is nothing new, it says so and stops.
+- The result and any error message are on the run's page in the Actions tab.
+
+### When Publish reports a conflict
+
+"The saved changes conflict with the live site": `main` has a commit that `preview` doesn't, and both
+changed the same lines. That normally means someone committed straight to `main`. Nothing was
+published or changed, and editors can keep saving. To solve it:
+
+1. `git switch preview`, then `git pull`.
+2. `git merge origin/main`. Git lists the files in conflict.
+3. In each file, keep the right text and delete the `<<<<<<<`, `=======` and `>>>>>>>` lines. If both
+   versions look right, ask the editor who saved it (`git log -- <file>`).
+4. `hugo --gc --minify`: zero warnings.
+5. `git add <files>`, `git commit`, `git push`.
+6. Check the preview site, then press Publish again.
+
+"GitHub refused the update of main" is something else: `main` changed meanwhile, or a branch
+protection rule blocks the workflow. Try once more, then check the rules in the repo settings.
+
+## Rolling back the live site
+
+When something bad went live and can't wait for a fix:
+
+1. Cloudflare → Workers & Pages → `chemecon-website` → **Deployments**.
+2. In **All deployments**, find the last good **Production** deployment → three-dot menu →
+   **Rollback to this deployment** → confirm. No build is needed. Preview deployments can't be used.
+3. **Fix the cause on `preview` before the next build of `main`.** A rollback doesn't touch Git, so the
+   next Publish or the nightly rebuild (03:00 UTC) puts the bad version back. Undo the bad commit
+   with `git revert <hash>`, push, check the preview site, Publish.
+4. If the fix takes longer: GitHub → Actions → "Nightly Cloudflare build" → three-dot menu → Disable
+   workflow, and ask the editors not to publish. Enable it again afterwards.
+
+Cloudflare deletes deployments older than 30 days, except the newest 100 and the live one.
+
 ## Moving hosts (org's own server, or chemecon.org)
 
 - The built site is the folder `public/`: plain static files. Any web server can serve it.
