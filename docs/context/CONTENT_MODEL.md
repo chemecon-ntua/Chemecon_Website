@@ -13,7 +13,7 @@
 | Hero | image*, alt*, title*, subtitle, button label + link | overlay dark/none |
 | Text | rich text* | width normal/wide |
 | Text + image | title, rich text*, image*, alt* | image left/right |
-| Values / icons | title, items: icon/image, title, short text | style icons (2/3/4 columns) / reaction (last item = the result) |
+| Values / icons | title, items: icon/image, title, short text | 2/3/4 columns |
 | Category tiles | title, items: image, label, link | — |
 | Two cards ("what's happening now") | 1 or 2 items: title, text, image, button label + link. With only one item the second slot fills itself from the next upcoming item (earliest future event date of actions and ChemExpo editions), or is hidden when there is none; the upcoming list under the cards leaves that item out | — |
 | Gallery | title, images (+alt) | grid / scrolling strip |
