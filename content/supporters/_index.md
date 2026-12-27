@@ -25,8 +25,8 @@ sections:
     title: Γίνετε συνεργάτης μας
     text: Στηρίξτε τις δράσεις μας και γνωρίστε τους χημικούς μηχανικούς του αύριο.
     # The form button appears once partner_form_url is filled in the site settings.
-    button_label: Γίνε συνεργάτης
+    button_label: Γίνετε συνεργάτης
     button_link: partner-form
-    button2_label: Γράψτε μας
+    button2_label: Στείλτε μας email
     button2_link: mailto:info@chemecon.org
 ---
