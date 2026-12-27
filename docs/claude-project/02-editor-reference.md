@@ -6,7 +6,7 @@ on the website itself (e.g. «Τι τρέχει τώρα;»). Items marked **(un
 the live app.
 
 Source: the repository's code-checked editor notes (docs/guide/EDITOR_NOTES.md), the code and the official
-Pages CMS docs (pagescms.org/docs), as of 21 December 2026.
+Pages CMS docs (pagescms.org/docs), as of 27 December 2026 (commit 8757685).
 
 ---
 
@@ -161,7 +161,7 @@ previews), and «Sections».
 | Hero (large photo) | Title, Subtitle, Photo, Alt text, Focus, Button text, Button link | Style: Text on the darkened photo (default) / Text in a box, photo without a filter. Height: Full screen / Half screen (default Half screen) | it has a Title. Without a photo: navy background |
 | Text | Title, Text | Width: Normal / Wide (two columns) | it has Text |
 | Text + image | Title, Text, Photo, Alt text, Size, Shape, Focus | Photo position: Right / Left | it has Text. Without a photo: text only |
-| Values / icons | Title, Introduction, Items (Icon, Title, Text) | Columns: 2, 3, 4 (default 4) | an Item has a Title. Without an icon: hexagon |
+| Values / icons | Title, Introduction, Items (Icon, Title, Text) | Columns: 2, 3, 4 (default 4) | an Item has a Title or a Text. Without a Title: the text stands alone under the icon. Without an icon: hexagon |
 | Category tiles | Title, Introduction | none (tiles come from «Action categories») | a category exists |
 | Two cards ("What's on now") | Title, Cards (1–2: Title, Text, Photos 1–4 (Photo, Alt text, Focus), Button text, Button link) | one-card rule, §2 | there's a card or an upcoming action |
 | Photo gallery | Title, Photos (Photo, Alt text, Focus) | Layout: Grid / Horizontally scrolling strip | it has a photo that exists |
