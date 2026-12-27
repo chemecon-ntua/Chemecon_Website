@@ -1,25 +1,7 @@
-# Chemecon website
+# Chemecon
 
-The website of Chemecon, the volunteer association of chemical engineering students at NTUA.
-A static site built with [Hugo](https://gohugo.io) and our own templates (no theme, no Node
-build). Volunteers edit it in [Pages CMS](https://pagescms.org), which commits to `main`; GitHub
-Actions then builds and publishes it to GitHub Pages.
+Το Chemecon είναι ο πρώτος εθελοντικός, μη κερδοσκοπικός σύλλογος Νέων Χημικών Μηχανικών που δραστηριοποιείται στο Εθνικό Μετσόβιο Πολυτεχνείο. Ξεκίνησε το 2013 στο πλαίσιο ενός μαθήματος της σχολής και από το 2017 έχει τη νομική μορφή συλλόγου. Όντας οργανισμός από φοιτητές προς φοιτητές, προσπαθεί συνεχώς να εντοπίζει και να αντιμετωπίζει τα εμπόδια που βρίσκονται ανάμεσα στους φοιτητές Χημικούς Μηχανικούς και το επάγγελμά τους, γεφυρώνοντας κάθε πιθανό χάσμα. Η προσπάθεια αυτή γίνεται μέσω οργανωμένων και πολυδιάστατων δράσεων, όπως σεμινάρια, workshops, επισκέψεις σε βιομηχανίες, Networking Events και το συνέδριο ChemExpo, με κύριο άξονα την άμεση και σφαιρική πληροφόρηση για τις συνθήκες εργασίας του Χημικού Μηχανικού σήμερα.
 
-## Run it locally
+Chemecon is the first volunteer, non-profit association of Young Chemical Engineers active at the National Technical University of Athens. It started in 2013 as part of a course at the school and has had the legal form of an association since 2017. As an organisation by students, for students, it continuously works to identify and address the obstacles that stand between Chemical Engineering students and their profession, bridging every possible gap. It does this through organised and varied activities, such as seminars, workshops, industry visits, Networking Events and the ChemExpo conference, with the main focus on direct and well-rounded information about the working conditions of Chemical Engineers today.
 
-1. Install Hugo 0.171.0 (the version pinned in `.github/workflows/deploy.yml`).
-2. `git pull` (editors commit to `main` through the CMS).
-3. `hugo server`, then open http://localhost:1313/. `hugo server -D` also shows the style
-   guide at /styleguide/.
-
-Before committing: `hugo --gc --minify` must build with zero warnings.
-
-## Documentation
-
-- [docs/MAINTAINING.md](docs/MAINTAINING.md): architecture, where things live, adding section and
-  content types, deploys, moving hosts, updating Hugo, working with the agent.
-- [docs/guide/EDITOR_NOTES.md](docs/guide/EDITOR_NOTES.md): what editors can do in Pages CMS
-  (notes in Greek; the CMS screens are in English, site content in Greek). The per-topic editor guides are in [docs/guide/](docs/guide/).
-- [docs/claude-project/](docs/claude-project/): what the editor-help Claude project on claude.ai knows.
-- [docs/PLAN.md](docs/PLAN.md): plan, sitemap, old → new URLs and decisions.
-- [CLAUDE.md](CLAUDE.md) and [prompts/](prompts/): rules and build steps for the coding agent.
+https://chemecon.org
