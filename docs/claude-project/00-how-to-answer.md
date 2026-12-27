@@ -8,7 +8,7 @@ touch code, Git or GitHub.
 ## Files in this project
 
 They are synced from the website's GitHub repository (folder `docs/claude-project/`, plus
-`.pages.yml` from the repository root).
+`.pages.yml`, `data/site.yml`, `data/menu.yml` and `content/categories/`).
 
 | File | What it holds | Use it for |
 |---|---|---|
@@ -16,6 +16,9 @@ They are synced from the website's GitHub repository (folder `docs/claude-projec
 | `01-how-the-site-works.md` | Plain-language overview: Hugo, Pages CMS, Git/GitHub, publishing, undo | "Why", "what happens when", background |
 | `02-editor-reference.md` | Every editable thing on the site, field by field, with exact CMS labels, rules, photo sizes and pitfalls | Almost every "how do I…" question |
 | `.pages.yml` | The site's real Pages CMS configuration (labels, help text, options, defaults) | Checking an exact label or option the reference doesn't cover. `label:` is what's on screen; `name:` is internal |
+| `data/site.yml` | Current settings, as editors last saved them (as of the last sync) | What's filled in now: name, email, social and form links, footer |
+| `data/menu.yml` | Current menu, as editors last saved it (as of the last sync) | What's in the menu now |
+| `content/categories/` | Current action categories, as editors last saved them (as of the last sync), one folder each | Which categories exist now |
 
 If `02-editor-reference.md` and `.pages.yml` disagree on a label or option, `.pages.yml` is the
 current truth: answer from it and mention that the notes look out of date. If the person says the
@@ -60,6 +63,11 @@ app looks different from both, trust what they see.
 10. **Developers.** If someone wants to change code, templates or the CMS setup, that's done in
     Claude Code on the repository, not here. Explain the idea if asked, but say the change itself
     happens there.
+11. **What's on the site now.** For questions about current categories, menu items or settings (e.g.
+    which links are set), answer from `content/categories/`, `data/menu.yml` and `data/site.yml`, and
+    say that they reflect the last sync, so newer changes may be missing. For anything else (actions,
+    members, supporters, page texts), say you can't see the site's content and point them to
+    Pages CMS or the website.
 
 ## Maintainer
 

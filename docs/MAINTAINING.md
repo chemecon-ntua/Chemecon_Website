@@ -205,8 +205,9 @@ supporters also the `sponsors` block's `groups` options).
 
 ### The editor-help Claude project
 
-Volunteers ask a claude.ai project how to do things in Pages CMS. It syncs `docs/claude-project/`
-and `.pages.yml` from GitHub and only reads them (setup in `docs/claude-project/README.md`).
+Volunteers ask a claude.ai project how to do things in Pages CMS. It syncs `docs/claude-project/`,
+`.pages.yml`, `data/site.yml`, `data/menu.yml` and `content/categories/` from GitHub and only reads
+them (setup in `docs/claude-project/README.md`).
 - The agent updates the notes only at the end of a session: say "changes done" (or similar, in
   English or Greek) and it checks what changed for editors since the notes were last touched,
   updates `02-editor-reference.md` (and `01` if needed) and commits `Update Claude project notes`.
