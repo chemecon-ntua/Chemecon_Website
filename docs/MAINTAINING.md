@@ -29,6 +29,15 @@ Facts, not a tutorial. Editor-facing notes (Greek) are in `docs/guide/EDITOR_NOT
   load from YouTube/Vimeo only after a click).
 - Everything editors change is front matter in `content/` or YAML in `data/`.
 
+## Run it locally
+
+1. Install Hugo 0.171.0 (the version pinned in `.github/workflows/deploy.yml`).
+2. `git pull` (editors commit to `main` through the CMS).
+3. `hugo server`, then open http://localhost:1313/. `hugo server -D` also shows the style
+   guide at /styleguide/.
+
+Before every commit: `hugo --gc --minify` must build with zero warnings.
+
 ## Where things live
 
 | Path | What |
@@ -64,10 +73,11 @@ Facts, not a tutorial. Editor-facing notes (Greek) are in `docs/guide/EDITOR_NOT
 | `static/fonts/` | Self-hosted Roboto / Roboto Slab (woff2, Greek + Latin) and their licences |
 | `tools/wp-import/` | One-off Python scripts that imported the old WordPress site (see its README) |
 | `docs/context/` | Brief, DESIGN.md (palette/type, overrides design skills), homepage, content model, old site |
-| `docs/PLAN.md` | Plan, sitemap, old→new URLs, decisions per prompt |
-| `docs/guide/` | Editor guides (Greek), one page per area + `EDITOR_NOTES.md` |
-| `docs/claude-project/` | Knowledge of the editor-help Claude project on claude.ai (English; see below) |
-| `prompts/` | The build prompts 00–09 and `PROGRESS.md` |
+| [`docs/PLAN.md`](PLAN.md) | Plan, sitemap, old→new URLs, decisions per prompt |
+| [`docs/guide/`](guide/) | Editor guides (Greek), one page per area + [`EDITOR_NOTES.md`](guide/EDITOR_NOTES.md), what editors can do in Pages CMS |
+| [`docs/claude-project/`](claude-project/) | Knowledge of the editor-help Claude project on claude.ai (English; see below) |
+| [`CLAUDE.md`](../CLAUDE.md) | Rules for the coding agent (see "Working with the agent") |
+| [`prompts/`](../prompts/) | The build prompts 00–10 and `PROGRESS.md` |
 
 Conventions that matter:
 - Every internal URL goes through `relURL` / `.RelPermalink` / `link-url.html`, so the site works
@@ -192,7 +202,6 @@ supporters also the `sponsors` block's `groups` options).
   that file also ignores the "overused font: roboto" rule, because Roboto is the brand font.
 - Commit style is part of the documentation: small commits, plain imperative subjects ≤ 50 chars,
   no prefixes; images and imported content in their own commits.
-- Before every commit: `hugo --gc --minify` with zero warnings.
 
 ### The editor-help Claude project
 

@@ -12,6 +12,6 @@ skeleton, in small commits as described in CLAUDE.md:
   values from BRIEF.md where known, clear TODOs otherwise. Make the layout read the site
   name and menu from them. Expose both files in `.pages.yml`.
 - Add a daily schedule trigger to the deploy workflow (for date-based listings later).
-- Add a developer `README.md`: what this is, how to run it (`hugo server`), where things live.
+- Add developer notes in `docs/MAINTAINING.md`: what this is, how to run it (`hugo server`), where things live.
 
 Build with zero warnings. Test under a sub-path. Update PROGRESS.md. Don't push.

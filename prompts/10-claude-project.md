@@ -56,8 +56,7 @@ with `.pages.yml`). Wrong notes mean wrong answers to editors, so keep them true
 
 - `docs/MAINTAINING.md`: one short subsection on the Claude project (what syncs, the end-of-session
   rule, Sync now), and add `docs/claude-project/` to the folder table.
-- `README.md`: one line under Documentation.
-- One commit for both.
+- One commit.
 
 ## 4. Finish
 

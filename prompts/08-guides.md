@@ -37,8 +37,8 @@ For a future developer:
   (DESIGN.md > taste > impeccable, impeccable hook off), `git pull` before every session
 - Reading order of the git history
 
-## 3. Root `README.md`
-Short: what this is, how to run it (`hugo server`), links to the two files above.
+## 3. Running it locally
+In `docs/MAINTAINING.md`, short: how to run it (`hugo server`), links to the other docs.
 
 Update PROGRESS.md. Don't push. End by listing anything in the code that looked
 unclear or inconsistent while writing the notes.
