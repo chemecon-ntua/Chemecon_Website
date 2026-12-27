@@ -1,0 +1,65 @@
+# The Publish button in Pages CMS (.pages.yml, "actions"): puts everything saved on `preview`
+# live by merging it into `main`. Can also be run by hand from the Actions tab.
+name: Publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      # Pages CMS always sends this and GitHub refuses inputs that aren't declared. Not used here.
+      payload:
+        description: Sent by Pages CMS. Leave empty when running by hand.
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Merge preview into main
+        run: |
+          say() { echo "$1"; echo "$1" >> "$GITHUB_STEP_SUMMARY"; }
+          fail() { echo "::error::$1"; echo "$1" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git rev-parse --verify --quiet origin/preview > /dev/null \
+            || fail "There is no preview branch, so nothing was published. Please contact the maintainer."
+
+          if git merge-base --is-ancestor origin/preview HEAD; then
+            say "Nothing to publish: the live site already has every saved change."
+            exit 0
+          fi
+
+          # Fast-forwards when it can; the message is used only if a merge commit is needed.
+          if ! git merge --ff -m "Publish changes" origin/preview; then
+            git merge --abort || true
+            fail "Nothing was published and nothing was changed: the saved changes conflict with the live site. Please contact the maintainer."
+          fi
+
+          git push origin HEAD:main \
+            || fail "Nothing was published: GitHub refused the update of main. Try Publish once more; if it fails again, contact the maintainer."
+
+          # After a merge commit, preview gets it too, so the two branches don't drift apart.
+          if [[ "$(git rev-parse HEAD)" != "$(git rev-parse origin/preview)" ]]; then
+            git push origin HEAD:preview \
+              || echo "::notice::Someone saved while this was running, so preview was left as it is. The next Publish brings the branches together."
+          fi
+
+          say "Published. The live site updates in a few minutes."
