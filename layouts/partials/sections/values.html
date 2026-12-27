@@ -1,6 +1,5 @@
-{{/* Values / icons. Fields: title, intro, style (icons | reaction), columns (2 | 3 | 4), items (icon, title, text). The icon is decorative (empty alt): the title says it.
-     Items without a title are skipped; an item without an icon (or whose file is missing) gets the hexagon mark.
-     Style "reaction" is drawn by values-reaction.html; any other value gives the icon grid. */}}
+{{/* Values / icons. Fields: title, intro, columns (2 | 3 | 4), items (icon, title, text). The icon is decorative (empty alt): the title says it.
+     Items without a title are skipped; an item without an icon (or whose file is missing) gets the hexagon mark. */}}
 {{- $s := .s -}}
 {{- $items := where ($s.items | default slice) "title" "!=" nil -}}
 {{- with $items -}}
@@ -8,9 +7,6 @@
 {{- if not (in (slice 2 3 4) $cols) }}{{ $cols = 4 }}{{ end -}}
 <div class="wrap">
   {{ partial "section-head.html" (dict "title" $s.title "intro" $s.intro) }}
-  {{- if eq $s.style "reaction" }}
-  {{ partial "values-reaction.html" (dict "items" . "background" $s.background) }}
-  {{- else }}
   <ul class="values values--{{ $cols }}">
     {{- range . }}
     <li class="values__item">
@@ -26,6 +22,5 @@
     </li>
     {{- end }}
   </ul>
-  {{- end }}
 </div>
 {{- end -}}
