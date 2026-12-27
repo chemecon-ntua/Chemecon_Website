@@ -229,13 +229,13 @@ Cloudflare deletes deployments older than 30 days, except the newest 100 and the
 - The built site is the folder `public/`: plain static files. Any web server can serve it.
 - Build for the new address:
   `hugo build --gc --minify --baseURL https://chemecon.org/`. `hugo.toml` has `baseURL = "/"` and
-  the workflow overrides it; the absolute URL matters for canonical links, Open Graph, sitemap and
+  `build.sh` overrides it with `SITE_URL`; the absolute URL matters for canonical links, Open Graph, sitemap and
   robots.txt.
-- Custom domain on GitHub Pages instead: Settings → Pages → Custom domain. `configure-pages` then
-  returns the domain as `base_url`; no code change.
-- Own server via CI: replace the `upload-pages-artifact` / `deploy` steps with an upload of
-  `public/` (rsync/SFTP, secrets in repo settings), set `--baseURL`, keep the nightly schedule
-  (or run `hugo` from cron on the server). Pages CMS keeps working: it only commits to GitHub.
+- chemecon.org on Cloudflare Pages: the project → Custom domains → add it, change `SITE_URL` for
+  Production to `https://chemecon.org/`, then rebuild. No code change.
+- Own server via CI: add a GitHub Actions workflow that runs `build.sh` on `main` and uploads `public/`
+  (rsync/SFTP, secrets in repo settings), after Publish and every night. Pushes made by `publish.yml`
+  don't trigger other workflows, so use `workflow_run`. Pages CMS keeps working: it only commits to GitHub.
 - **Redirects:** old WordPress URLs are `aliases:` in front matter (122 of them, see `docs/PLAN.md`
   section 2). Hugo writes each as a small HTML page with a meta refresh and a canonical link, so
   they work on any static host. For real 301s on your own server, generate server rules from
@@ -245,11 +245,13 @@ Cloudflare deletes deployments older than 30 days, except the newest 100 and the
 
 ## Updating Hugo
 
-- Version is pinned once: `HUGO_VERSION` in `deploy.yml` (now 0.171.0). Keep local Hugo the same.
+- The version is set in Cloudflare: `HUGO_VERSION`, in both environments (now 0.171.0). Keep local
+  Hugo the same.
 - Steps: read the release notes for deprecations between versions → install the new version
   locally → `hugo --gc --minify` must have zero warnings (deprecations show as warnings) →
   `hugo server`, look at home, an action, a category, ChemExpo, team, supporters, /styleguide/
-  (`-D`) → change `HUGO_VERSION` in the same commit as any template fixes.
+  (`-D`) → change `HUGO_VERSION` for Preview, push any template fixes, check the preview site →
+  change it for Production, Publish.
 - The standard (non-extended) build is enough: CSS is plain (css.Build), WebP encoding is built in.
   CLAUDE.md still says "Hugo (extended)".
 - Processed images are cached in Hugo's cache folder (`hugo config | grep cachedir`), or in `.cache/`
@@ -263,7 +265,7 @@ Cloudflare deletes deployments older than 30 days, except the newest 100 and the
   Run one with "Run prompts/NN-….md". `prompts/PROGRESS.md` records status, commit ranges and
   open items; the agent updates it at the end of each session. It also holds a reusable
   "fix-up" prompt.
-- **Always `git pull` first:** editors commit to `main` through the CMS, so the local copy goes
+- **Always `git pull` first:** editors commit to `preview` through the CMS, so the local copy goes
   stale. Every prompt says so.
 - **Push is blocked:** `.claude/settings.json` denies `git push`, `git remote set-url`,
   `git reset --hard`, `git rebase` (Bash and PowerShell). The agent commits locally; the maintainer
