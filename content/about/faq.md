@@ -40,7 +40,7 @@ sections:
   - type: cta
     background: cream
     title: Δεν βρήκατε την απάντηση;
-    text: Γράψτε μας και θα σας απαντήσουμε.
+    text: Στείλτε μας email και θα σας απαντήσουμε.
     button_label: Επικοινωνία
     button_link: /contact/
 ---
