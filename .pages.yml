@@ -494,6 +494,18 @@ components:
           - { name: background, component: background }
           - { name: spacing, component: spacing }
           - { name: anchor, component: anchor }
+# The Publish button in the sidebar (pagescms.org/docs/configuration/actions). Runs
+# .github/workflows/publish.yml, which merges the `preview` branch into `main`.
+actions:
+  - name: publish
+    label: Publish
+    workflow: publish.yml
+    ref: main
+    cancelable: false
+    confirm:
+      title: Publish all saved changes?
+      message: This puts ALL saved changes live on the public site, including changes saved by other people. Check the preview site first.
+      button: Publish
 content:
   # The site's pages, one entry each. New pages also need a menu link, so they are added by
   # the developer; editors change their texts and sections here.
