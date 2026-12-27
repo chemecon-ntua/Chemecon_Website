@@ -111,7 +111,7 @@ Delete)· το περιεχόμενο του site μένει ελληνικό. �
 | Hero (large photo) | Title, Subtitle, Photo, Alt text, Focus, Button text, Button link | Style: Text on the darkened photo (προεπιλογή) / Text in a box, photo without a filter. Height: Full screen / Half screen (προεπιλογή Half screen) | έχει Title. Χωρίς φωτογραφία: μπλε φόντο |
 | Text | Title, Text | Width: Normal / Wide (two columns) | έχει Text |
 | Text + image | Title, Text, Photo, Alt text, Size, Shape, Focus | Photo position: Right / Left | έχει Text. Χωρίς φωτογραφία: μόνο κείμενο |
-| Values / icons | Title, Introduction, Items (Icon, Title, Text) | Columns: 2, 3, 4 (προεπιλογή 4) | ένα Item έχει Title. Χωρίς εικονίδιο: εξάγωνο |
+| Values / icons | Title, Introduction, Items (Icon, Title, Text) | Columns: 2, 3, 4 (προεπιλογή 4) | ένα Item έχει Title ή Text. Χωρίς Title: μόνο το κείμενο κάτω από το εικονίδιο. Χωρίς εικονίδιο: εξάγωνο |
 | Category tiles | Title, Introduction | — (τα πλακίδια έρχονται από τα «Action categories») | υπάρχει κατηγορία |
 | Two cards ("What's on now") | Title, Cards (1–2: Title, Text, Photos 1–4 (Photo, Alt text, Focus), Button text, Button link) | κανόνας μίας κάρτας, ενότητα 2 | υπάρχει κάρτα ή επερχόμενη δράση |
 | Photo gallery | Title, Photos (Photo, Alt text, Focus) | Layout: Grid / Horizontally scrolling strip | έχει φωτογραφία που υπάρχει |

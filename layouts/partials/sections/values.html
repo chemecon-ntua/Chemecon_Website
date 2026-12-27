@@ -1,7 +1,8 @@
 {{/* Values / icons. Fields: title, intro, columns (2 | 3 | 4), items (icon, title, text). The icon is decorative (empty alt): the title says it.
-     Items without a title are skipped; an item without an icon (or whose file is missing) gets the hexagon mark. */}}
+     An item needs a title or a text, the rest are skipped; without a title the text stands alone. An item without an icon (or whose file is missing) gets the hexagon mark. */}}
 {{- $s := .s -}}
-{{- $items := where ($s.items | default slice) "title" "!=" nil -}}
+{{- $items := slice -}}
+{{- range $s.items }}{{ if or .title .text }}{{ $items = $items | append . }}{{ end }}{{ end -}}
 {{- with $items -}}
 {{- $cols := $s.columns | default 4 | int -}}
 {{- if not (in (slice 2 3 4) $cols) }}{{ $cols = 4 }}{{ end -}}
@@ -17,7 +18,7 @@
           {{- with resources.Get "images/logo/mark-hexagon-black.png" }}{{ $x1 := .Resize "48x webp" }}{{ with .Resize "96x webp" }}<img src="{{ .RelPermalink }}" srcset="{{ $x1.RelPermalink }} 1x, {{ .RelPermalink }} 2x" alt="" width="48" height="{{ div (mul .Height 48) .Width }}" loading="lazy" decoding="async">{{ end }}{{ end -}}
         {{- end }}
       </div>
-      <h3 class="values__title">{{ .title }}</h3>
+      {{- with .title }}<h3 class="values__title">{{ . }}</h3>{{ end }}
       {{- with .text }}<p class="values__text">{{ . }}</p>{{ end }}
     </li>
     {{- end }}

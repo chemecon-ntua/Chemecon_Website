@@ -230,13 +230,13 @@ components:
             list:
               collapsible:
                 collapsed: true
-                summary: '{title}'
+                summary: '{index}. {title} {text}'
             fields:
               - name: icon
                 label: Icon
                 type: image
                 description: Optional. Without an icon the Chemecon hexagon is used. It is decorative, so it needs no alt text.
-              - { name: title, label: Title, type: string, description: An item without a title is not shown. }
+              - { name: title, label: Title, type: string, description: "Optional. Without a title, the text stands alone under the icon. An item with neither is not shown." }
               - { name: text, label: Text, type: text }
           - { name: background, component: background }
           - { name: spacing, component: spacing }
