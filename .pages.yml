@@ -218,9 +218,19 @@ components:
         fields:
           - { name: title, label: Title, type: string }
           - { name: intro, label: Introduction, type: text }
+          - name: style
+            label: Style
+            type: select
+            description: "Reaction shows the items as a chemical equation: the last item is the result, in a coloured panel, and all the others lead to it. Best with 3 or 4 items and one-word titles."
+            default: icons
+            options:
+              values:
+                - { value: icons, label: Icons }
+                - { value: reaction, label: Reaction }
           - name: columns
             label: Columns
             type: select
+            description: Only for the Icons style.
             default: 4
             options:
               values: [2, 3, 4]
@@ -235,7 +245,7 @@ components:
               - name: icon
                 label: Icon
                 type: image
-                description: Optional. Without an icon the Chemecon hexagon is used. It is decorative, so it needs no alt text.
+                description: Optional, only for the Icons style. Without an icon the Chemecon hexagon is used. It is decorative, so it needs no alt text.
               - { name: title, label: Title, type: string, description: An item without a title is not shown. }
               - { name: text, label: Text, type: text }
           - { name: background, component: background }
