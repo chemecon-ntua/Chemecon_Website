@@ -17,7 +17,6 @@ sections:
     type: hero
   - title: Chemical Engineers Connected
     intro: Από φοιτητές, για φοιτητές.
-    style: reaction
     columns: "4"
     items:
       - title: Επισκέψεις
