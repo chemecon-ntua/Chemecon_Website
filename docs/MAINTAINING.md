@@ -13,14 +13,14 @@ Facts, not a tutorial. Editor-facing notes (Greek) are in `docs/guide/EDITOR_NOT
        │  one commit per Save        │  git push (maintainer only)
        └──────────────┬──────────────┘
                       ▼
-            GitHub repo, branch main
-                      │  push / nightly 03:00 UTC / manual
+          GitHub repo, branch preview ──▶ Cloudflare Pages: preview site
+                      │                   https://preview.chemecon-website.pages.dev
+                      │  Publish button (publish.yml merges preview into main)
                       ▼
-   GitHub Actions: .github/workflows/deploy.yml
-   hugo build --gc --minify --baseURL <Pages URL>
-                      │  ./public as a Pages artifact
-                      ▼
-               GitHub Pages (static files)
+          GitHub repo, branch main ─────▶ Cloudflare Pages: live site
+                      ▲                   https://chemecon-website.pages.dev
+                      │
+          nightly.yml, 03:00 UTC (rebuilds the live site)
 ```
 
 - Hugo (pinned 0.171.0), no theme, no Node, no JS framework. Templates in `layouts/`,
@@ -31,12 +31,17 @@ Facts, not a tutorial. Editor-facing notes (Greek) are in `docs/guide/EDITOR_NOT
 
 ## Run it locally
 
-1. Install Hugo 0.171.0 (the version pinned in `.github/workflows/deploy.yml`).
-2. `git pull` (editors commit to `main` through the CMS).
+1. Install Hugo 0.171.0 (the same version as `HUGO_VERSION` in Cloudflare).
+2. `git switch preview`, then `git pull` (editors commit to `preview` through the CMS).
 3. `hugo server`, then open http://localhost:1313/. `hugo server -D` also shows the style
    guide at /styleguide/.
 
-Before every commit: `hugo --gc --minify` must build with zero warnings.
+Before every commit: `hugo --gc --minify` must build with zero warnings. To run exactly what
+Cloudflare runs (in Git Bash): `SITE_URL=http://localhost/ bash build.sh`. The first run takes a
+minute or more, because it resizes every photo; later runs reuse `.cache/`.
+
+Never commit to `main`. Big or unfinished code changes go on their own branch: Publish puts
+everything in `preview` live, and any editor can press it.
 
 ## Where things live
 
