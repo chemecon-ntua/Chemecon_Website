@@ -16,7 +16,7 @@ sections:
     spacing: normal
     type: hero
   - title: Chemical Engineers Connected
-    intro: Από φοιτητές, για φοιτητές. Αυτά κάνουμε κάθε χρόνο.
+    intro: Από φοιτητές, για φοιτητές.
     columns: "4"
     items:
       - title: Πανεπιστήμιο και αγορά
