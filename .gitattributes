@@ -1,2 +1,7 @@
 # Shell launcher must keep LF or it breaks on macOS/Linux
 .claude/skills/impeccable/scripts/impeccable text eol=lf
+# These are read on Linux (Cloudflare, GitHub Actions), where CRLF breaks them
+*.sh text eol=lf
+.github/workflows/*.yml text eol=lf
+static/_headers text eol=lf
+static/_redirects text eol=lf
