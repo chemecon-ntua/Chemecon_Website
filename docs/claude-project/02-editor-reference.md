@@ -6,7 +6,7 @@ on the website itself (e.g. «Έρχονται σύντομα»). Items marked *
 the live app.
 
 Source: the repository's code-checked editor notes (docs/guide/EDITOR_NOTES.md), the code and the official
-Pages CMS docs (pagescms.org/docs), as of 27 December 2026 (commit 87f8943).
+Pages CMS docs (pagescms.org/docs), as of 27 December 2026 (commit 8e07a14).
 
 This file describes how things work, not what is currently filled in. For current values see
 `data/site.yml` (Site settings), `data/menu.yml` (Menu) and `content/categories/` (Action categories).
@@ -22,7 +22,7 @@ This file describes how things work, not what is currently filled in. For curren
 - **Managers** (GitHub account with write access to the repository): **Sign in with GitHub**.
 - On first sign-in Pages CMS asks for a **name** for the profile. That name appears publicly in the
   save history (the repository is public), so a first name or nickname is enough.
-- There is a branch menu at the top; always edit on `main` (the default).
+- There is a branch menu at the top; always edit on `preview` (the default), never on `main`.
 
 ### The sidebar
 - **Pages**: the fixed pages of the site, each built from sections (§4).
@@ -30,10 +30,12 @@ This file describes how things work, not what is currently filled in. For curren
   of entries of one kind.
 - **Settings**: «Site settings» and «Menu» (§5).
 - **Media**: the photo library (§9).
+- **Publish**: the button that puts all saved changes on the live site (§10).
 
 ### Editing and saving
 1. Open an entry or page, change the fields. Errors show under the field.
-2. Click **Save**. Each save is one commit and triggers a rebuild; the change is live in ~1–2 minutes.
+2. Click **Save** once, when you're done, not after every small edit. The change shows on the preview
+   site after a minute or two. It is **not live** until someone clicks **Publish** (§10).
 - **Drafts:** unsaved changes stay in *this browser only* (you can close the tab and come back).
   Open the **Draft** badge in the editor, or **Overview → Drafts**, to download or discard a draft.
   Drafts don't sync to other devices.
@@ -84,19 +86,20 @@ One entry per action, in `content/actions/`, with its own page at `/actions/<fil
    - «Text»: the main text (rich text, see §4.4).
    - «Photos»: a list; each item has «Photo» + «Alt text».
    - «External link»: becomes a «Περισσότερες πληροφορίες» button.
-4. **Create entry** / **Save**.
+4. **Create entry** / **Save**, then check the preview site and **Publish** (§10).
 - The action's page shows 3 more actions of the same category at the bottom.
 
 ### Editing / deleting
 - Edit: open the entry, change, **Save**.
-- Delete: entry menu → **Delete** (exact position unconfirmed). The page disappears at the next build.
+- Delete: entry menu → **Delete** (exact position unconfirmed). The page leaves the live site at the next Publish.
   Its photos stay in the media library.
 
 ### "Upcoming" actions
 - **Upcoming** = an action whose «Event date» (or «Last day») is today or later, and any ChemExpo
   edition whose «Date» (or «Last day») is today or later. Nearest first.
-- "Today" is measured **when the site is built**: on every save and every night at 03:00 UTC
-  (05:00/06:00 Greek time). A finished action drops out of "upcoming" the next morning.
+- "Today" is measured **when the site is built**. The live site is built on every Publish and every
+  night at 03:00 UTC (05:00/06:00 Greek time), so a finished action drops out of "upcoming" the next
+  morning. The preview site is built only when someone saves, so it may still show it.
 - **«Publish date» does not affect "upcoming"; only «Event date» / «Last day» do.**
 - Upcoming items appear: on the site's actions page, `/actions/` («Έρχονται σύντομα» block, first page only), in
   any «Action list» section set to «Upcoming (including ChemExpo)», and in any section
@@ -281,7 +284,7 @@ One entry per person; no page of their own. File names are automatic (`member-<d
   Marketing – IT, Marketing – Videography, Actions, Operations, Fundraising.
 - Without a group (or an unknown one): listed under «Άλλα μέλη», at the end.
 - Alumni: tick «Alumni». They leave the current members and appear under their academic year.
-- Removing someone (e.g. they asked): **Delete**. Gone at the next build.
+- Removing someone (e.g. they asked): **Delete**, then **Publish**; until then they stay on the live site.
 - **Only with the member's consent** for name and photo.
 - New team group: ask the maintainer.
 - Start of a new academic year: tick «Alumni» for those who left, add new members, set the new
@@ -312,8 +315,8 @@ One entry per year (`content/chemexpo/<year>.md`), page at `/chemexpo/<year>/`.
   (first day), «Last day», «Venue», «Participants» (free text, e.g. 500+), «Logo of the year» + «Alt
   text» (empty = "ChemExpo <year>"), «Cover image» + «Alt text», «Photos», «Edition website» (becomes
   a button), «Text».
-- With a future «Date» it counts as upcoming (§2). It appears on the site as soon as it's saved, even
-  before its date.
+- With a future «Date» it counts as upcoming (§2). It appears on the live site as soon as it's
+  published (§10), even before its date.
 - **Don't change «Year» after creating it** (it changes the address).
 
 ---
@@ -354,19 +357,32 @@ Minimum sizes that work well (width × height):
 
 ---
 
-## 10. Save → build → live
+## 10. Save → check the preview → Publish
 
-- Every **Save** = one commit on `main`. GitHub Actions rebuilds the site ("Build and deploy"); live
-  in about 1–2 minutes.
-- Only saved changes go live. Unsaved drafts stay in that browser.
-- If a build fails, the live site **stays on the previous version** (nothing breaks publicly).
-  Collaborators can't see build errors: if a change hasn't appeared after 5 minutes, tell the maintainer.
-- Check on a phone too, and refresh (the browser may show a cached version).
+1. Make all your changes, then click **Save** once. Don't save after every small edit: each save
+   rebuilds the preview site, and builds have a monthly limit.
+2. Wait a minute or two.
+3. Check **https://preview.chemecon-website.pages.dev** (on a phone too). If it looks old, refresh.
+4. Click **Publish** in the sidebar and confirm. The live site updates in a few minutes.
+
+- **Publish puts everyone's saved changes live**, not only yours. If someone else has something
+  half-finished, talk to them first. You can't publish just one change.
+- **The preview link is public.** Search engines are told to skip it, but anyone with the link can open
+  it. Don't save anything that mustn't be seen.
+- Saved but not published = only on the preview site. Unsaved drafts stay in that browser.
+- If there is nothing new, Publish changes nothing.
+- If a change hasn't appeared on the preview site after 5 minutes, **don't publish**; tell the
+  maintainer. Collaborators can't see build errors.
+- If Publish fails, nothing was published and the live site stays as it was. Tell the maintainer.
+- Behind the scenes: each Save is one commit on the `preview` branch; Publish merges `preview` into
+  `main`; Cloudflare Pages builds both sites.
 
 ## 11. Undoing mistakes
 
 - Pages CMS has **no history or restore button**.
-- Small mistake: fix it and **Save** again.
+- Small mistake: fix it and **Save** again. If it was already live, **Publish** too.
+- Something wrong is live and it's urgent: tell the maintainer, who can put the previous version of the
+  site back at once.
 - Deleted something, or not sure what changed: tell the maintainer **which page and roughly what
   time**. Every save is a commit, so the maintainer can restore it from the Git history. Nothing is lost.
 

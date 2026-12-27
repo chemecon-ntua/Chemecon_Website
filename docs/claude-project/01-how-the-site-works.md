@@ -5,22 +5,34 @@ A plain-language overview, for explaining things to editors and for background.
 ## The big picture
 
 ```
-Editor (browser) ──Save──▶ Pages CMS ──commit──▶ GitHub repository (main)
+Editor (browser) ──Save──▶ Pages CMS ──commit──▶ GitHub repository, branch "preview"
                                                       │
-                                     GitHub Actions: "Build and deploy" (Hugo)
+                                                      ├──▶ Cloudflare Pages builds the PREVIEW site
+                                                      │    https://preview.chemecon-website.pages.dev
+                                                      │
+                                              Publish button in Pages CMS
                                                       │
                                                       ▼
-                                          Live website (GitHub Pages)
+                                       GitHub repository, branch "main"
+                                                      │
+                                                      └──▶ Cloudflare Pages builds the LIVE site
 ```
 
-1. An editor changes something in **Pages CMS** (app.pagescms.org) and clicks **Save**.
-2. Pages CMS saves that change into the site's **GitHub repository** as a **commit**.
-3. **GitHub Actions** notices the new commit, runs **Hugo** to build the website, and publishes it.
-4. About **1–2 minutes** later the change is live. (Refresh the page; phones may show a cached
-   older version for a bit.)
+1. An editor changes something in **Pages CMS** (app.pagescms.org) and clicks **Save**, once, when done.
+2. Pages CMS saves that change into the site's **GitHub repository** as a **commit** on `preview`.
+3. **Cloudflare Pages** notices it, runs **Hugo** to build the website, and updates the **preview site**
+   after a minute or two.
+4. The editor checks **https://preview.chemecon-website.pages.dev** (refresh the page if it looks old).
+5. The editor clicks **Publish** in the Pages CMS sidebar. That copies everything on `preview` to `main`,
+   and Cloudflare updates the **live site** within a few minutes.
 
-The site is also rebuilt automatically **every night at 03:00 UTC** (05:00 or 06:00 Greek time),
-so date-based things like "upcoming actions" stay correct even when nobody saves anything.
+**Publish puts everyone's saved changes live**, not just those of the person who clicks it. There is
+no way to publish only one change. **The preview site is public**: it's kept out of search engines, but
+anyone with the link can open it.
+
+The live site is also rebuilt automatically **every night at 03:00 UTC** (05:00 or 06:00 Greek time),
+so date-based things like "upcoming actions" stay correct even when nobody publishes anything. This
+doesn't publish saved changes.
 
 ## What the site is built with
 
@@ -50,7 +62,8 @@ changed, with a short message, a time and who made it. Nothing saved is ever tru
 version can be brought back.
 
 **GitHub** is the website where the repository (the project folder plus its history) lives online.
-It also runs the automatic build (GitHub Actions) and currently hosts the live site (GitHub Pages).
+It also runs the Publish step and the nightly rebuild. The sites themselves are built and hosted by
+**Cloudflare Pages**.
 The repository is **public** (github.com/chemecon-ntua/Chemecon_Website), so everything in it, including
 the save messages, can be seen by anyone.
 
@@ -72,10 +85,14 @@ In this project:
 
 ## If something goes wrong
 
-- **A build fails** (e.g. a bad file was uploaded): the live site simply **stays on the previous
-  version**; nothing breaks publicly. The change just doesn't appear. Collaborators can't see build
-  errors. If a change hasn't appeared after ~5 minutes, tell the maintainer.
-- **Undo:** Pages CMS has no history or "restore" button. For small mistakes, fix and save again.
+- **A build fails** (e.g. a bad file was uploaded): the site simply **stays on the previous version**.
+  The change just doesn't appear. Collaborators can't see build errors. If a change hasn't appeared
+  on the preview site after ~5 minutes, **don't publish**; tell the maintainer.
+- **Publish fails:** nothing was published and the live site is unchanged. Tell the maintainer.
+- **Something wrong went live:** fix it, Save, check the preview, Publish. If it's urgent, tell the
+  maintainer, who can put the previous version back at once.
+- **Undo:** Pages CMS has no history or "restore" button. For small mistakes, fix and save again
+  (and Publish, if the mistake was already live).
   If something was deleted or you're not sure what changed, tell the maintainer **which page and
   roughly what time**; they can restore it from the Git history.
 - **Two people edited the same thing at once:** Pages CMS shows both versions field by field and
@@ -85,6 +102,7 @@ In this project:
 
 ## Hosting and address
 
-The site is currently published through GitHub Pages; it will move to the root of chemecon.org.
+The site is hosted on Cloudflare Pages, for now at https://chemecon-website.pages.dev; it will move to
+chemecon.org.
 Old WordPress addresses are redirected to the new ones. The old WordPress site's content (actions,
 team members, supporters) was imported into the new site.
