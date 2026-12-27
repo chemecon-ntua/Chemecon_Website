@@ -12,7 +12,7 @@ replaces a WordPress/Elementor site. It has to do four things, in this order: ge
 as members and volunteers, show companies what Chemecon and ChemExpo reach so they become
 sponsors, show the sponsors' logos as a thank-you, and keep "what's happening now" current. The
 site is in Greek only (English brand terms kept). It is built with Hugo and our own templates,
-hosted on GitHub Pages under `/Chemecon_Website/` for now and at the root of chemecon.org later,
+hosted on Cloudflare Pages (chemecon-website.pages.dev) for now and at the root of chemecon.org later,
 with no trackers or cookies. Non-programmer volunteers who change every year
 edit it in Pages CMS: developers build the frame and a **library of sections**, and editors put
 pages together from those sections, fill in actions, team members and sponsors, and never touch
@@ -59,8 +59,8 @@ separate pages: one page is easier to keep in order with 150+ logos.
 | old post URLs (read from the REST API in prompt 06) | `/actions/<slug>/` | `aliases` written by the import script (prompt 06) |
 | "test" page, comment feeds, `/feed/` | — | dropped |
 
-Aliases are Hugo's HTML redirect pages, which work on GitHub Pages and on any server. On the org's
-own server they can later become real 301s.
+Aliases are Hugo's HTML redirect pages, which work on any server. On Cloudflare Pages
+`static/_redirects` makes them real 301s; the org's own server can do the same later.
 
 ## 3. Content model (final, from CONTENT_MODEL.md)
 
@@ -292,8 +292,8 @@ or card loops. Adapted to our palette, fonts and the page-builder model:
     other five groups appear on the page only.
 12. **Event date** replaces the "upcoming" checkbox. Future dates show under "Τι τρέχει τώρα;" and
     in upcoming lists; past ones move to past lists on the daily rebuild.
-13. **Domain:** final site at the root of chemecon.org; until then GitHub Pages under
-    `/Chemecon_Website/`. All links work in both.
+13. **Domain:** final site at the root of chemecon.org; until then Cloudflare Pages at
+    chemecon-website.pages.dev (first GitHub Pages, until December 2026). All links work in both.
 
 14. **"Τι τρέχει τώρα;" card:** the cards stay hand-edited. With only one card entered, the second
     slot fills itself from the next upcoming item (earliest future event date); with none, it is hidden. The upcoming list
