@@ -23,9 +23,10 @@ Only read `docs/context/assets/` files when the current task needs them.
 - **Pages CMS** (pagescms.org) for editing, configured by `.pages.yml` at the repo root.
   Editors never see Markdown files or Git. Before changing `.pages.yml`, read the
   relevant page of pagescms.org/docs — don't write its syntax from memory.
-  Editors commit to `main` through the CMS, so run `git pull` before starting work.
-- **Hosting now:** GitHub Pages via GitHub Actions. **Later:** the org's own
-  server. So: no GitHub-Pages-only features; all internal links via `relURL`
+  Editors commit to `preview` through the CMS, so run `git pull` before starting work.
+- **Hosting now:** Cloudflare Pages, which runs `build.sh`. **Later:** the org's own
+  server. So: nothing the site needs may depend on Cloudflare (`static/_headers` and
+  `static/_redirects` are extras); all internal links via `relURL`
   / `.RelPermalink` so the site works under a sub-path AND at a domain root.
 - Fonts and images are self-hosted. No Google Fonts CDN, no trackers, no cookies
   (GDPR — the org is in the EU).
