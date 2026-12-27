@@ -142,7 +142,7 @@ previews), and «Sections».
 - A section missing its key field (see "Shows when" below) simply doesn't appear; the build doesn't break.
 - **New pages can't be created from the CMS.** The maintainer sets them up.
 - On «Actions (page)», your sections go **above** the fixed blocks («Έρχονται σύντομα», categories,
-  «Όλες οι δράσεις»).
+  «Όλες οι δράσεις»), and the title strip is always shown, even under a «Hero (large photo)».
 
 ### 4.2 Fields common to every section
 - «Background»: White (default), Cream, Grey, Lavender, Navy, Red. Text colour adjusts by itself.
