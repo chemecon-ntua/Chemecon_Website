@@ -1,0 +1,25 @@
+{{/* Values / icons, style "Reaction": the items as a chemical equation. All but the last react (joined
+     by +); the last one is the product, in its own panel. Icons and columns are not used here.
+     Params: items (each with a title), background (the section's). The signs are hidden from screen readers. */}}
+{{- $last := sub (len .items) 1 -}}
+{{- $panel := cond (in (slice "navy" "red") (.background | default "white")) "lavender" "navy" -}}
+<div class="reaction">
+  {{- if gt $last 0 }}
+  <ul class="reaction__parts">
+    {{- range $i, $item := first $last .items }}
+    <li class="reaction__part">
+      {{- if $i }}<span class="reaction__sign" aria-hidden="true">+</span>{{ end }}
+      <h3 class="reaction__title">{{ $item.title }}</h3>
+      {{- with $item.text }}<p class="reaction__text">{{ . }}</p>{{ end }}
+    </li>
+    {{- end }}
+  </ul>
+  <span class="reaction__arrow" aria-hidden="true"></span>
+  {{- end }}
+  {{- with index .items $last }}
+  <div class="reaction__product ground-{{ $panel }}">
+    <h3 class="reaction__title">{{ .title }}</h3>
+    {{- with .text }}<p class="reaction__text">{{ . }}</p>{{ end }}
+  </div>
+  {{- end }}
+</div>
