@@ -1,5 +1,4 @@
-# Rebuilds the Cloudflare site once a night, so date-based lists (upcoming / past actions) stay
-# current. The GitHub Pages site has its own nightly build in deploy.yml.
+# Rebuilds the live site once a night, so date-based lists (upcoming / past actions) stay current.
 name: Nightly Cloudflare build
 
 on:
