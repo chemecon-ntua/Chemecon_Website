@@ -1,0 +1,119 @@
+/* Values / icons, style "Reaction": what we do, joined by +, then an arrow to the result in a panel.
+   Stacked on phones (arrow down), side by side on wide screens (arrow right). */
+.reaction {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.reaction__parts {
+  display: grid;
+  gap: var(--s-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reaction__part {
+  display: grid;
+  gap: var(--s-2) var(--s-6);
+}
+
+.reaction__title {
+  min-width: 0;
+  margin: 0;
+  font-size: clamp(1.5rem, 1.3rem + .8vw, 2rem);
+  overflow-wrap: anywhere;
+}
+
+.reaction__text {
+  max-width: 46ch;
+  margin: 0;
+}
+
+.reaction__sign {
+  margin-bottom: var(--s-2);
+  color: var(--link);
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* The arrow is drawn, because the site's fonts carry no arrow glyph. */
+.reaction__arrow {
+  position: relative;
+  width: 3px;
+  height: var(--s-7);
+  margin-left: var(--s-2);
+  background: var(--link);
+}
+
+.reaction__arrow::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  bottom: 1px;
+  width: 15px;
+  height: 15px;
+  border: solid var(--link);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+
+.reaction__product {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--s-4);
+  padding: var(--s-6) var(--s-5);
+  border-radius: var(--r-lg);
+  background: var(--ground);
+  color: var(--ink);
+}
+
+.reaction__product .reaction__title {
+  color: var(--heading);
+  font-size: var(--t-h2);
+}
+
+.reaction__product .reaction__text {
+  font-size: var(--t-lead);
+}
+
+@media (min-width: 640px) {
+  .reaction__part {
+    grid-template-columns: 12rem minmax(0, 1fr);
+    align-items: baseline;
+  }
+
+  .reaction__sign {
+    grid-column: 1 / -1;
+  }
+
+  .reaction__product {
+    padding: var(--s-7);
+  }
+}
+
+@media (min-width: 1024px) {
+  .reaction:has(.reaction__parts) {
+    grid-template-columns: minmax(0, 1fr) 64px minmax(0, 24rem);
+    align-items: center;
+  }
+
+  .reaction__arrow {
+    width: 64px;
+    height: 3px;
+    margin: 0;
+  }
+
+  .reaction__arrow::after {
+    right: 1px;
+    bottom: -6px;
+    transform: rotate(-45deg);
+  }
+
+  .reaction__product {
+    align-self: stretch;
+  }
+}
