@@ -22,7 +22,7 @@ The project also syncs `/.pages.yml` from the repo root, so it always sees the r
 ## One-time setup on Chemecon's claude.ai account
 
 1. Create a project, e.g. "Chemecon website: editor help".
-2. Project knowledge → **+** → **GitHub** → paste `https://github.com/ma4700/Chemecon_Website`
+2. Project knowledge → **+** → **GitHub** → paste `https://github.com/chemecon-ntua/Chemecon_Website`
    (you'll be asked to connect a GitHub account the first time).
 3. In the file browser select only `docs/claude-project/` and `.pages.yml`. Don't add the whole repo:
    it's large and makes every chat use more of the plan's limits.

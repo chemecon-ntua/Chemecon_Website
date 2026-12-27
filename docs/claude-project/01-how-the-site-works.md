@@ -51,7 +51,7 @@ version can be brought back.
 
 **GitHub** is the website where the repository (the project folder plus its history) lives online.
 It also runs the automatic build (GitHub Actions) and currently hosts the live site (GitHub Pages).
-The repository is **public** (github.com/ma4700/Chemecon_Website), so everything in it, including
+The repository is **public** (github.com/chemecon-ntua/Chemecon_Website), so everything in it, including
 the save messages, can be seen by anyone.
 
 In this project:
