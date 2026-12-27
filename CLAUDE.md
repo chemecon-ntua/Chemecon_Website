@@ -30,22 +30,20 @@ Only read `docs/context/assets/` files when the current task needs them.
 - Fonts and images are self-hosted. No Google Fonts CDN, no trackers, no cookies
   (GDPR — the org is in the EU).
 
-## Design skill
-Use the `taste-skill` / `design-taste-frontend` skill for layout, hierarchy,
-spacing, imagery and the finish gate. Two adaptations:
-1. Palette, fonts and logo come from `docs/context/DESIGN.md`, not from the skill.
-2. The skill expects plain HTML; run its checks against Hugo's built output
-   (`hugo --gc --minify` → `public/`, or `hugo server`'s URL).
-It's a nonprofit, not a tech product: no shaders, no scroll-jacking, no
-gratuitous animation. Respect `prefers-reduced-motion`.
-
 ## Design skills
-- Authority: `docs/context/DESIGN.md` > taste skill (layout) > impeccable
-  (critique, audit, polish).
-- Never run `/impeccable init` or `/impeccable document`; never create
-  `PRODUCT.md` or a second `DESIGN.md`. Context lives in `docs/context/`.
-- Never use impeccable's live mode.
-- If skills disagree, follow DESIGN.md and say so in the session summary.
+Authority: `docs/context/DESIGN.md` > taste skill > impeccable. If they disagree, follow
+that order and say so in the session summary.
+- **Taste skill** (plugin `taste-skill:design-taste-frontend`) leads every design change:
+  layout, hierarchy, spacing, imagery and the finish gate. Two adaptations:
+  1. Palette, fonts and logo come from `docs/context/DESIGN.md`, not from the skill.
+  2. The skill expects plain HTML; run its checks against Hugo's built output
+     (`hugo --gc --minify` → `public/`, or `hugo server`'s URL).
+- **impeccable** is a second opinion (audit, critique, polish), run after the taste skill.
+  It never overrides the taste skill on layout. Never run `/impeccable init` or
+  `/impeccable document`, never use its live mode, never create `PRODUCT.md` or a second
+  `DESIGN.md`. Context lives in `docs/context/`.
+- It's a nonprofit, not a tech product: no shaders, no scroll-jacking, no gratuitous
+  animation. Respect `prefers-reduced-motion`.
 
 ## Editor-friendliness rules
 - Pages are built by editors from a **section library** (CONTENT_MODEL.md). Every section

@@ -183,9 +183,10 @@ supporters also the `sponsors` block's `groups` options).
 - **Push is blocked:** `.claude/settings.json` denies `git push`, `git remote set-url`,
   `git reset --hard`, `git rebase` (Bash and PowerShell). The agent commits locally; the maintainer
   reviews `git log` and pushes. Keep it that way.
-- **Design skills:** authority order is `docs/context/DESIGN.md` > taste skill
-  (`design-taste-frontend`, layout and finish gate) > impeccable (critique, audit, polish).
-  Never `/impeccable init` or `/impeccable document`, no live mode, no second DESIGN.md or
+- **Design skills:** authority order is `docs/context/DESIGN.md` > taste skill > impeccable.
+  The taste skill (plugin `taste-skill:design-taste-frontend`) leads layout, hierarchy and the
+  finish gate for any design change; impeccable is a second opinion (audit, critique, polish) and
+  never overrides it on layout. Never `/impeccable init` or `/impeccable document`, no live mode, no second DESIGN.md or
   PRODUCT.md. impeccable is vendored in `.claude/skills/impeccable/` with its agents in
   `.claude/agents/`. Its design hook is **off** (`.impeccable/config.json` → `hook.enabled: false`);
   that file also ignores the "overused font: roboto" rule, because Roboto is the brand font.
