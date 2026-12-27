@@ -90,16 +90,6 @@ sections:
         text: Μία σύντομη γραμμή που εξηγεί τον στόχο.
       - title: Τέταρτος στόχος
         text: Μία σύντομη γραμμή που εξηγεί τον στόχο.
-  - type: values
-    style: reaction
-    background: red
-    title: Στόχοι ως αντίδραση
-    items:
-      - title: Πρώτος στόχος
-        text: Μία σύντομη γραμμή που εξηγεί τον στόχο.
-      - title: Χωρίς κείμενο
-      - title: Αποτέλεσμα
-        text: Το τελευταίο σημείο μπαίνει στο πλαίσιο.
   - type: two-cards
     background: grey
     title: Τι τρέχει τώρα;
