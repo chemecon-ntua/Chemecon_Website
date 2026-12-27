@@ -66,6 +66,7 @@ Facts, not a tutorial. Editor-facing notes (Greek) are in `docs/guide/EDITOR_NOT
 | `docs/context/` | Brief, DESIGN.md (palette/type, overrides design skills), homepage, content model, old site |
 | `docs/PLAN.md` | Plan, sitemap, old→new URLs, decisions per prompt |
 | `docs/guide/` | Editor guides (Greek), one page per area + `EDITOR_NOTES.md` |
+| `docs/claude-project/` | Knowledge of the editor-help Claude project on claude.ai (English; see below) |
 | `prompts/` | The build prompts 00–09 and `PROGRESS.md` |
 
 Conventions that matter:
@@ -191,6 +192,17 @@ supporters also the `sponsors` block's `groups` options).
 - Commit style is part of the documentation: small commits, plain imperative subjects ≤ 50 chars,
   no prefixes; images and imported content in their own commits.
 - Before every commit: `hugo --gc --minify` with zero warnings.
+
+### The editor-help Claude project
+
+Volunteers ask a claude.ai project how to do things in Pages CMS. It syncs `docs/claude-project/`
+and `.pages.yml` from GitHub and only reads them (setup in `docs/claude-project/README.md`).
+- The agent updates the notes only at the end of a session: say "changes done" (or similar, in
+  English or Greek) and it checks what changed for editors since the notes were last touched,
+  updates `02-editor-reference.md` (and `01` if needed) and commits `Update Claude project notes`.
+  The rule is in `CLAUDE.md`.
+- The project doesn't sync by itself: after pushing, open it on claude.ai → project knowledge →
+  the repository → **Sync now**.
 
 ## Reading the git history
 

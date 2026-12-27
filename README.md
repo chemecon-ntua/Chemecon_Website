@@ -20,5 +20,6 @@ Before committing: `hugo --gc --minify` must build with zero warnings.
   content types, deploys, moving hosts, updating Hugo, working with the agent.
 - [docs/guide/EDITOR_NOTES.md](docs/guide/EDITOR_NOTES.md): what editors can do in Pages CMS
   (notes in Greek; the CMS screens are in English, site content in Greek). The per-topic editor guides are in [docs/guide/](docs/guide/).
+- [docs/claude-project/](docs/claude-project/): what the editor-help Claude project on claude.ai knows.
 - [docs/PLAN.md](docs/PLAN.md): plan, sitemap, old → new URLs and decisions.
 - [CLAUDE.md](CLAUDE.md) and [prompts/](prompts/): rules and build steps for the coding agent.
