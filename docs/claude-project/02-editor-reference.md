@@ -2,11 +2,14 @@
 
 Everything editors can change on the Chemecon site, with the exact labels shown in Pages CMS.
 CMS labels are in English and quoted «like this» or **bold**. Greek text in «» is text that appears
-on the website itself (e.g. «Τι τρέχει τώρα;»). Items marked **(unconfirmed)** were not checked in
+on the website itself (e.g. «Έρχονται σύντομα»). Items marked **(unconfirmed)** were not checked in
 the live app.
 
 Source: the repository's code-checked editor notes (docs/guide/EDITOR_NOTES.md), the code and the official
-Pages CMS docs (pagescms.org/docs), as of 27 December 2026 (commit 8757685).
+Pages CMS docs (pagescms.org/docs), as of 27 December 2026 (commit 87f8943).
+
+This file describes how things work, not what is currently filled in. For current values see
+`data/site.yml` (Site settings), `data/menu.yml` (Menu) and `content/categories/` (Action categories).
 
 ---
 
@@ -89,14 +92,14 @@ One entry per action, in `content/actions/`, with its own page at `/actions/<fil
 - Delete: entry menu → **Delete** (exact position unconfirmed). The page disappears at the next build.
   Its photos stay in the media library.
 
-### "Upcoming" and «Τι τρέχει τώρα;»
+### "Upcoming" actions
 - **Upcoming** = an action whose «Event date» (or «Last day») is today or later, and any ChemExpo
   edition whose «Date» (or «Last day») is today or later. Nearest first.
 - "Today" is measured **when the site is built**: on every save and every night at 03:00 UTC
   (05:00/06:00 Greek time). A finished action drops out of "upcoming" the next morning.
 - **«Publish date» does not affect "upcoming"; only «Event date» / «Last day» do.**
-- Upcoming items appear: on the site's «Δράσεις» page («Έρχονται σύντομα» block, first page only), in
-  any «Action list» section set to «Upcoming (including ChemExpo)», and in the homepage section
+- Upcoming items appear: on the site's actions page, `/actions/` («Έρχονται σύντομα» block, first page only), in
+  any «Action list» section set to «Upcoming (including ChemExpo)», and in any section
   «Two cards ("What's on now")».
 
 ### «Two cards ("What's on now")»: the one-card rule
@@ -116,12 +119,13 @@ One entry per action, in `content/actions/`, with its own page at `/actions/<fil
 
 - Fields: «Key» (required; lowercase Latin letters/numbers/hyphens; becomes `/actions/<key>/`),
   «Title» (required), «Description», «Tile photo», «Order», «Tile link».
-- A new category automatically gets its own page and a tile (homepage and «Δράσεις» page). It does
-  **not** appear in the menu automatically: add it in **Settings → Menu**.
+- A new category automatically gets its own page and a tile (on the actions page and in every
+  «Category tiles» section). It does **not** appear in the menu automatically: add it in **Settings → Menu**.
 - **Don't change the «Key» of a category that has actions**: they lose their category.
-- The «ChemExpo» category has no page of its own; its tile links to `/chemexpo/`.
-- Current categories: seminars, visits, networking-events, chemdays, podcast, articles,
-  opportunities, chemexpo.
+- The «ChemExpo» category has no page of its own; its tile uses «Tile link» to open the
+  ChemExpo page instead.
+- The current categories are in `content/categories/` (one folder per category, named after its «Key»,
+  with an `_index.md` inside).
 
 ---
 
@@ -245,22 +249,25 @@ content). Type `/` on an empty line and pick from the list.
 
 ### «Site settings»
 - «Name» (required): header, browser tab title, footer, ©.
-- «Slogan»: already used in the homepage's browser tab title («Chemecon | …») and in data for Google.
+- «Slogan»: already used in the homepage's browser tab title (the «Name», then `|`, then the «Slogan») and in data for Google.
   (Its help text in the CMS still says "will be used soon"; that's outdated.)
 - «Tagline»: not used anywhere on the site at the moment.
 - «Contact email»: footer and «Contact» section, as an email link. Empty = hidden.
 - «Social media»: Instagram, Facebook, X (Twitter), LinkedIn, YouTube, Spotify. Full address
-  `https://…`. Empty = hidden. (Currently only Instagram is in use.)
+  `https://…`. Empty = hidden. Which ones are filled in: see `data/site.yml`.
 - «Newsletter sign-up link», «Member sign-up form (Google Form)», «New partner form (Google Form)»:
   used in the footer («Συμμετοχή» column) and by buttons set to `newsletter` / `join-form` /
-  `partner-form`. Empty = that link and those buttons are hidden. Currently empty: newsletter, partner form.
-- «Footer text» (up to 300 characters), «Footer sign-off» (#Keep_Reacting).
+  `partner-form`. Empty = that link and those buttons are hidden. Which links
+  are filled in: see `data/site.yml`.
+- «Footer text» (up to 300 characters), «Footer sign-off» (a short line under it, e.g. a hashtag).
+  Current texts: see `data/site.yml`.
 
 ### «Menu»
 - «Menu items»: each has «Text» + «Link» (required) and an optional «Submenu» (same fields, one level).
   Reorder by dragging.
 - Page links start with `/` (e.g. `/team/`); to a section with an anchor: `/supporters/#partners`.
 - «"Join us" button» («Text» + «Link»): the red button at the end of the menu. Empty = not shown.
+- The current menu items and button: see `data/menu.yml`.
 
 ---
 
@@ -292,9 +299,9 @@ One entry per supporter; no page of their own.
   Product Sponsors, Institutions → Φορείς, Organisations → Οργανισμοί, Experience Sponsors → Χορηγοί
   Εμπειρίας, Media Sponsors → Χορηγοί Επικοινωνίας. New group: ask the maintainer.
 - «Active» unticked: moves to «Παλαιότεροι υποστηρικτές» in its group.
-- «Featured»: only matters in a «Sponsors» section with «Featured only» ticked. The homepage sponsor
-  strip was removed (14 Dec), so right now Featured has no visible effect. (Its CMS help text still
-  says "Shown in the homepage strip"; that's outdated.)
+- «Featured»: only matters in a «Sponsors» section with «Featured only» ticked. If no
+  page has such a section, it has no visible effect. (Its CMS help text says "Shown in the homepage
+  strip"; that's only true if the homepage has such a section.)
 
 ---
 
