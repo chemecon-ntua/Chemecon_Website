@@ -89,11 +89,14 @@ way a careful developer does by hand: often, small, plainly named.
 
 ## Claude project notes (`docs/claude-project/`)
 These files are what Chemecon's editor-help Claude project knows (synced from GitHub, together
-with `.pages.yml`). Wrong notes mean wrong answers to editors, so keep them true.
+with `.pages.yml`, `data/site.yml`, `data/menu.yml` and `content/categories/`). Wrong notes mean wrong answers to editors, so keep them true.
 - Don't edit them during normal work. Update them only when the user signals that the work or the
   session is ending, in any wording or language: "changes done", "done", "finished", "that's all",
   "the session is over", "let's wrap up", "end of session", "τέλος", "τελείωσα", "έτοιμο",
   "τελειώσαμε", "κλείνουμε". If unsure whether they mean the end, ask once.
+- Never write current values that editors can change in Pages CMS (settings, menu items, categories,
+  other content) into `docs/claude-project/`. Describe how the field works and point to the data file
+  instead, e.g. "see `data/site.yml`".
 - On that signal:
   1. Find the last commit that touched `docs/claude-project/`
      (`git log -1 --format=%h -- docs/claude-project/`) and look at everything since
@@ -101,8 +104,8 @@ with `.pages.yml`). Wrong notes mean wrong answers to editors, so keep them true
      through Pages CMS.
   2. Decide what changed **for editors or for how the site works**: `.pages.yml` (labels, fields,
      options, help text), section partials, rich-text snippets, image options, "upcoming" logic,
-     team/supporter groups in `data/`, menu, deploy schedule, limits and pitfalls, workflow.
-     Content edits (new actions, members, photos) don't count.
+     team/supporter groups in `data/`, how the menu works, deploy schedule, limits and pitfalls, workflow.
+     Content edits (new actions, members, photos, settings, menu items, categories) don't count.
   3. Update `02-editor-reference.md` (and `01-how-the-site-works.md` if the workflow or architecture
      changed). Use labels exactly as in `.pages.yml`. Change only what's affected. Set the "as of"
      line in `02` to today's date and the current HEAD hash.
